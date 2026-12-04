@@ -5,8 +5,8 @@ function getMusic(){
   const value = process.env.WEDDING_MUSIC_VOLUME ?? defaults.volume;
   const n = Number(value);
   const volume = Number.isFinite(n) ? Math.max(0, Math.min(1,n)) : 0.45;
-  const candidate = (process.env.WEDDING_MUSIC_URL || defaults.file || '/assets/wedding-song.mp3').trim();
-  let url = '/assets/wedding-song.mp3';
+  const candidate = (process.env.WEDDING_MUSIC_URL || defaults.file || '/WhatsApp Audio 2026-12-04 at 11.46.07 AM.mpeg').trim();
+  let url = '/WhatsApp Audio 2026-12-04 at 11.46.07 AM.mpeg';
   if (/^\/assets\/[A-Za-z0-9._/-]+$/.test(candidate) && !candidate.includes('..')) url = candidate;
   else { try {const u = new URL(candidate); if(u.protocol==='https:' && !u.username && !u.password) url=u.href;}catch{} }
   return {title,volume,url};
